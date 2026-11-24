@@ -37,9 +37,9 @@ Markdown deliverables inside `docs/`:
      names mapped from gitignored `docs/secrets/credentials.md`
      (assistant-synced to `./.env` with placeholder-only `.env.example` in
      code—never referring the participant to non-`.md` files).
-2. **`docs/versions/VERSION/checklist.md`:** Ordered implementation and
+2. **`docs/versions/VERSION/NN-checklist.md`:** Ordered implementation and
    security/gate test items.
-3. **`docs/versions/VERSION/handoff.md`:** Self-contained build contract for
+3. **`docs/versions/VERSION/NN-handoff.md`:** Self-contained build contract for
    `./`.
 
 Resolve non-obvious architectural choices via

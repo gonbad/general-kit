@@ -25,5 +25,5 @@ fixtures to the **configured runtime model and services**:
 3. **Redacted Wiring Report:**
    - Record each provider/service/transport state (`planned`, `configured`,
      `authenticated`, `callable`, `effect-verified`), observed latency, token usage and
-     redacted diagnostics in `docs/versions/VERSION/wire-report.md`, then
+     redacted diagnostics in `docs/versions/VERSION/NN-wire-report.md`, then
      route to `/test`.

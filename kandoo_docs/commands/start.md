@@ -71,9 +71,7 @@ or ask the person to submit an assistant-written setup summary.
 ## Persist and hand off
 
 After each answer/check, update `profile.md` and `status.md` under
-`kandoo_docs/living/`, including the pending setup question and next action. Append a
-non-secret assistant-written decision/check summary to
-`kandoo_docs/versions/0.1/setup.md`; preserve earlier answers and their certainty.
+`kandoo_docs/living/`, including the pending setup question and next action. Maintain the non-secret current setup summary in `kandoo_docs/living/setup.md`. Preserve earlier answers and their certainty in the numbered analysis records and Git history.
 An explicit chat answer is Confirmed; explicit delegation is Provisional; silence is
 pending. Leave server state unselected unless an explicit request already supplies a choice.
 
@@ -81,6 +79,6 @@ Mark bootstrap start done when required preferences are answered or explicitly
 delegated and intended checks are resolved or deferred. Record verified, pending,
 user-skipped and not-needed checks separately. Clear the pending setup question and
 keep /start current until its handoff. Check ancestor Git roots and host instructions. For intentional nesting offer a local Git exclude for the Kandoo in its enclosing repository. Preserve unrelated rules.
-Compare the input bytes (normalize CRLF to LF) with Job guide SHA256 in status. If they match, localize the untouched 00-job-input.md guide into the document language, preserving any participant edits. Announce the input path, samples/ for example outputs and existing/ for code, documents or assets to adopt. Create these folders if missing. Invite free-form input and name the exact /job invocation for the participant. Save the localized guide hash in status before participant edits so an untouched guide never counts as user input.
+Read the job input named in status (default 00-job-input.md in the current version). Compare its bytes, normalized from CRLF to LF, to Job guide SHA256. If it is an untouched guide that needs translation, create a newly numbered localized job-input file beside it. Save its actual path as Current job input and its guide hash in status before handoff. Reuse that path on resume. Preserve every participant edit. Announce the active input path, samples/ for example outputs and existing/ for material to adopt. Invite free-form input and name the exact /job invocation.
 
-After bootstrap, hand off the /start analysis in the selected document language with the recorded choices and check results. Preserve the one-at-a-time chat intake. Offer /job when the participant submits the converged round. Only their invocation or request starts /job.
+After bootstrap, hand off the /start analysis in the selected document language with the recorded choices and check results. Preserve the one-at-a-time chat intake. At convergence link the living setup summary. Offer both routes in the chat language: add a comment there, save and say “I commented” or «نظر گذاشتم» to reopen setup, or invoke /job to accept the summary softly and begin job intake.

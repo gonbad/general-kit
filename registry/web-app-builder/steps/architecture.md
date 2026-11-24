@@ -34,9 +34,9 @@ model**, producing three Markdown deliverables inside `docs/`:
      with placeholder-only `.env.example` in code—never referring the participant to
      non-`.md` files).
    - *Port & Volume Allocations:* Record distinct Project ports and Compose/volume names.
-2. **`docs/versions/VERSION/checklist.md`:** Ordered implementation and test
+2. **`docs/versions/VERSION/NN-checklist.md`:** Ordered implementation and test
    items covering every scenario and edge case in `test-scenarios.md`.
-3. **`docs/versions/VERSION/handoff.md`:** Self-contained build contract
+3. **`docs/versions/VERSION/NN-handoff.md`:** Self-contained build contract
    confirming `./frontend/` keeps its approved layout while replacing the mock
    API seam.
 

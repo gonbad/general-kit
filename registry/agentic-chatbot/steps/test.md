@@ -16,7 +16,7 @@ Keep structural tests, live model dialogues and human owner acceptance separate:
      owner-selected `direct + none` / `direct + soft` actions follow their chosen policy,
      audit-log redaction checks and budget-cap exhaustion.
    - Record redacted findings in
-     `docs/versions/VERSION/adversarial-report.md`—never logging secrets or
+     `docs/versions/VERSION/NN-adversarial-report.md`—never logging secrets or
      real PII.
 2. **Owner Acceptance Rounds:**
    - Prepare synthetic test callers and isolated test credentials referenced safely via

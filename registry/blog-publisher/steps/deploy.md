@@ -17,7 +17,7 @@ Gate: Build verification is recorded in `docs/versions/VERSION/`. If local
 or private delivery is chosen (or server setup was skipped), mark server hosting as
 skipped/not needed, serve a local `http://127.0.0.1` preview when requested, and record
 the local preview/delivery summary in `docs/living/status.md` and
-`docs/versions/VERSION/deploy-notes.md`—never requiring a server or
+`docs/versions/VERSION/NN-deploy-notes.md`—never requiring a server or
 referring the participant to non-`.md` files outside `docs/`.
 
 For public hosting, require explicit owner acceptance and preserved authorization for the
@@ -28,5 +28,5 @@ HTTPS entry pages/assets on the origin and supported aliases, intentional downlo
 and health checks, and roll back on failure. If SSH or
 network access fails, preserve the local release and record live deployment as blocked
 without claiming publication. Save an immutable Markdown deployment receipt in the
-project dossier `docs/versions/VERSION/` and `deploy-notes.md`, keeping live
+next numbered `docs/versions/VERSION/NN-deploy-notes.md` file, keeping live
 deployment evidence and human editorial acceptance distinct.

@@ -7,7 +7,7 @@ description: Implement backend services, migrations, API endpoints and wire the 
 
 Read the project constitution and current status. Use the following references from `docs/references/`: `workflow.md`, `infrastructure.md`, `quality.md`.
 
-Gate: `architecture.md`, `checklist.md` and `handoff.md` exist with a closed review. Implement inside `./`:
+Gate: `architecture.md`, `NN-checklist.md` and `NN-handoff.md` exist with a closed review. Implement inside `./`:
 1. **Backend & Database (`./backend/`):**
    - Implement models, migrations, transactional ownership checks and API routes matching
      `architecture.md`.

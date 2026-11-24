@@ -30,9 +30,15 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def version_dir(version):
+def snapshot_dir(version):
     require(re.fullmatch(r'\d+\.\d+(?:\.\d+)?', version), 'Expected a numeric Kandoo version')
-    return DOCS / 'versions' / version
+    store = ROOT / '.kandoo-snapshots'
+    target = store / version
+    require(not store.is_symlink() and not target.is_symlink(), 'Linked snapshot directory')
+    legacy = DOCS / 'versions' / version
+    if not target.exists() and ((legacy / 'applied').is_dir() or (legacy / 'sha256.md').is_file()):
+        return legacy
+    return target
 
 
 def markdown_bytes(path):
@@ -189,6 +195,15 @@ def snapshot(*, legacy=False):
                 'docs/living/profile.md'}
     require(required <= payload.keys() and not payload[INTERPRETATION],
             'Template needs a reusable idea guide and empty interpretation, general constitution, profile and status')
+    if not legacy:
+        numbers = set()
+        for path in payload:
+            if path.startswith('docs/versions/'):
+                record = re.fullmatch(r'docs/versions/([^/]+)/([0-9]{2,})-[^/]+\.md', path)
+                require(record, f'Expected a numbered version document: {path}')
+                number = (record[1], int(record[2]))
+                require(number not in numbers, f'Duplicate version document number: {path}')
+                numbers.add(number)
     for name in ('mission', 'workflow'):
         source = markdown_bytes(LIVING / f'{name}.md')
         require(source.strip(), f'Complete the {name} first')
@@ -247,14 +262,14 @@ def snapshot(*, legacy=False):
 
 
 def seal(version):
-    dossier = version_dir(version)
-    files = snapshot(legacy=(dossier / 'applied').is_dir())
+    directory = snapshot_dir(version)
+    files = snapshot(legacy=directory.parent == DOCS / 'versions')
     # Check the final layout before publishing a seal, including conflicts on
     # case-insensitive workstations and a file occupying a generated directory.
     validate_layout(materialize(files, version))
     digest = fingerprint(files)
-    dossier.mkdir(parents=True, exist_ok=True)
-    dest = dossier / 'applied'
+    directory.mkdir(parents=True, exist_ok=True)
+    dest = directory / 'applied'
     current = applied_version()
     if current:
         require(tuple(map(int, version.split('.'))) >= tuple(map(int, current.split('.'))),
@@ -266,13 +281,15 @@ def seal(version):
     if dest.exists():
         require(load_snapshot(dest) == files, 'Sealed version differs. Open a new Kandoo version.')
     else:
-        with tempfile.TemporaryDirectory(dir=dossier) as temp:
+        with tempfile.TemporaryDirectory(dir=directory) as temp:
             staged = Path(temp) / 'snapshot'
             write_tree(staged, store_snapshot(files))
             staged.rename(dest)
-    seal_path = dossier / 'sha256.md'
-    require(not seal_path.exists() or seal_path.read_text().strip() == digest, 'Snapshot digest changed')
-    atomic_write(seal_path, (digest + '\n').encode())
+    seal_path = directory / 'sha256.md'
+    if seal_path.exists():
+        require(seal_path.read_text().strip() == digest, 'Snapshot digest changed')
+    else:
+        atomic_write(seal_path, (digest + '\n').encode())
     # Keep the visible template constitution usable while creation reads only sealed bytes.
     for name in ('mission', 'workflow'):
         relative = f'docs/constitution/{name}.md'
@@ -327,9 +344,9 @@ def load_snapshot(path):
 
 
 def project_files(version):
-    dossier = version_dir(version)
-    source = load_snapshot(dossier / 'applied')
-    require(fingerprint(source) == (dossier / 'sha256.md').read_text().strip(), 'Damaged applied snapshot')
+    directory = snapshot_dir(version)
+    source = load_snapshot(directory / 'applied')
+    require(fingerprint(source) == (directory / 'sha256.md').read_text().strip(), 'Damaged applied snapshot')
     return materialize(source, version)
 
 
@@ -548,7 +565,7 @@ def progress(project):
 
 def owned_path(name):
     return name not in {'.gitignore', LEGACY_STAMP, 'docs/method/local.md'} and not name.startswith((
-        'docs/living/', 'docs/versions/', 'docs/method-notes/', 'existing/', 'samples/', 'design/'))
+        'docs/living/', 'docs/versions/', 'docs/takes/', 'docs/method-notes/', 'existing/', 'samples/', 'design/'))
 
 
 def project_bytes(root, name):

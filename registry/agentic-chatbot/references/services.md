@@ -60,5 +60,5 @@ permissions, and test restart restoration.
 Record the runtime inference provider/model/account separately from the coding host in
 `docs/living/tools.md` and `architecture.md`. Track each dependency honestly
 as `planned`, `configured`, `authenticated`, `callable` or `effect-verified` in
-`docs/versions/VERSION/wire-report.md`, using synthetic callers and
+`docs/versions/VERSION/NN-wire-report.md`, using synthetic callers and
 authorized sandbox actions rather than messaging real customers.

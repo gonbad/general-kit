@@ -19,10 +19,10 @@ or external design HTML/assets into `./design/`.
 | `visuals` | `prd.md`, `data-model.md`, `ux.md` | `./design/`, `docs/living/design-system.md` | `workflow.md`, `design.md` | Return bundle imported; owner selected visual direction | `prototype` |
 | `prototype` | `./design/`, `design-system.md` | `./frontend/`, `project/prototype/VERSION` (or local snapshot) | `workflow.md`, `design.md`, `quality.md` | HTML-to-React visual comparison accepted; local Tailwind verified | `scenarios` |
 | `scenarios` | Frozen prototype, `prd.md`, `ux.md` | `docs/living/test-scenarios.md` | `workflow.md`, `quality.md` | Synthetic scenarios and edge cases walked on prototype | `architecture` |
-| `architecture` | Specs, frozen prototype, `test-scenarios.md`, `server.md` | `docs/living/architecture.md`, version `checklist.md` and `handoff.md` | `workflow.md`, `infrastructure.md`, `quality.md` | DB route, API seam mapping and build checklist complete | `build` |
-| `build` | `architecture.md`, `checklist.md`, `handoff.md` | `./backend/`, wired `./frontend/` | `workflow.md`, `infrastructure.md`, `quality.md` | Migrations, APIs, wired UI and automated tests pass | `test` |
+| `architecture` | Specs, frozen prototype, `test-scenarios.md`, `server.md` | `docs/living/architecture.md`, version `NN-checklist.md` and `NN-handoff.md` | `workflow.md`, `infrastructure.md`, `quality.md` | DB route, API seam mapping and build checklist complete | `build` |
+| `build` | `architecture.md`, `NN-checklist.md`, `NN-handoff.md` | `./backend/`, wired `./frontend/` | `workflow.md`, `infrastructure.md`, `quality.md` | Migrations, APIs, wired UI and automated tests pass | `test` |
 | `test` | Running app, frozen prototype copy, `test-scenarios.md` | `docs/versions/VERSION/NN-test-round.md` | `workflow.md`, `design.md`, `quality.md` | Prototype-to-app comparison and owner scenario acceptance recorded | `deploy` |
-| `deploy` | Owner acceptance, `docs/living/server.md` | `docs/versions/VERSION/deploy-notes.md`, `release/VERSION` | `workflow.md`, `infrastructure.md`, `quality.md` | Live HTTPS/DB restart verified, or local delivery recorded | Complete |
+| `deploy` | Owner acceptance, `docs/living/server.md` | `docs/versions/VERSION/NN-deploy-notes.md`, `release/VERSION` | `workflow.md`, `infrastructure.md`, `quality.md` | Live HTTPS/DB restart verified, or local delivery recorded | Complete |
 
 Specification stages (`idea`, `prd`, `data-model`, `ux`, `scenarios`, `plan`) are ready for the participant to advance after analysis converges without inventing a second approval round.
 Human artifact acceptance is required separately at `visuals`, `prototype` (HTML

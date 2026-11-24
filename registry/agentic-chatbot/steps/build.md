@@ -7,7 +7,7 @@ description: Implement agent harness, reference monitor, owned services and self
 
 Read the project constitution and current status. Use the following references from `docs/references/`: `services.md`, `workflow.md`, `budgets.md`, `authority.md`, `infrastructure.md`, `quality.md`.
 
-Gate: `architecture.md`, `checklist.md` and `handoff.md` exist with a closed review. Implement inside `./`:
+Gate: `architecture.md`, `NN-checklist.md` and `NN-handoff.md` exist with a closed review. Implement inside `./`:
 1. **Harness, Monitor & Services (`./app/`, `./services/`):**
    - Implement models and migrations on the planned database route (VPS PostgreSQL over
      native OpenSSH tunnel with isolated test data, local Docker on macOS/Linux, or the

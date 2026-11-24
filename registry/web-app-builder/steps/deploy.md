@@ -12,7 +12,7 @@ Read the local server record and infrastructure reference. Verify the chosen tar
 Gate: Explicit owner acceptance is recorded in `docs/versions/VERSION/` from
 `/test`. If local-only delivery was chosen or `docs/living/server.md` is
 `none`/deferred, mark VPS deployment skipped, record the verified local run/snapshot
-summary in `docs/versions/VERSION/deploy-notes.md` and `docs/living/status.md`,
+summary in `docs/versions/VERSION/NN-deploy-notes.md` and `docs/living/status.md`,
 and never claim a live production or live PostgreSQL verification.
 
 For authorized VPS deployment:
@@ -33,8 +33,8 @@ For authorized VPS deployment:
      existing services and record deployment as blocked rather than complete.
    - Report the live `https://` URL and a safe pointer to gitignored
      `docs/secrets/credentials.md` for administrative access—**never print
-     passwords, tokens or secret values in chat, logs or `deploy-notes.md`**.
+     passwords, tokens or secret values in chat, logs or `NN-deploy-notes.md`**.
 
 Record a non-colliding project-qualified Git tag `release/VERSION` (or an
 immutable local snapshot hash if Git was deferred) and write
-`docs/versions/VERSION/deploy-notes.md`.
+`docs/versions/VERSION/NN-deploy-notes.md`.

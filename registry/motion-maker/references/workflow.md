@@ -38,7 +38,7 @@ subtitles and audio alignment; a caption correction may need no new picture. Wal
 downstream dependency chain and reuse unchanged evidence with reasons. Preserve the
 previous accepted release.
 
-Use short stage handoffs with actual evidence, pending review and one next action.
+Use short stage handoffs with actual evidence, pending review and both choices at a living-document handoff.
 Maintain `docs/living/status.md` and the version under which each deliverable was produced. Show all ordered localized
 steps, at most one current step, and deliberate skipped states. No automatic render,
 external publishing, host-session creation or infrastructure provisioning is hidden
