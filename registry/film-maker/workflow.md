@@ -2,6 +2,8 @@
 
 Server mode: none
 
+At each living-document handoff show both choices from docs/constitution/general.md. For example, link the agreed idea so the participant can comment and reply “I commented” or «نظر گذاشتم», or run `/story` to accept it softly and start the next step.
+
 Work locally through delivery. This workflow has no infrastructure intake.
 
 | Command | Mode | Stage | فارسی | Exit or condition |

@@ -25,6 +25,8 @@ verified transferable offline folder. Record an explicit override when the reque
 format differs. Online hosting is secondary; a self-contained reading article normally
 belongs to the blog workflow. Preserve keyboard focus inside interactive controls.
 
+When configuring shared code, provide a project-owned offline verifier (for example, `python3 scripts/verify_deck.py --dist dist`) that checks the entry point, bundled local files and external runtime dependencies. Run it from a freshly rendered project and confirm the results in a network-disabled browser.
+
 Before full assembly, verify the asset plan, required variants/transitions and accepted
 gallery baseline. Compare the original SVG/CSS and representative slide side by side;
 check group pivots and that a slide wrapper did not change accepted behavior. Preserve

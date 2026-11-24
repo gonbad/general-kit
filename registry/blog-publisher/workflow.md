@@ -2,6 +2,8 @@
 
 Server mode: shared
 
+At each living-document handoff show both choices from docs/constitution/general.md. For example, link the agreed idea so the participant can comment and reply “I commented” or «نظر گذاشتم», or run `/brief` to accept it softly and start the next step.
+
 At /deploy, use the shared connection instructions copied into this project. Allow private/local delivery. For authorized hosting, inspect the target, allocate the route and record its verification here.
 
 | Command | Mode | Stage | فارسی | Exit or condition |

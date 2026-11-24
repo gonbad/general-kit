@@ -18,8 +18,7 @@ complete-HTML handoff usable across tools.
 SVG is the first attempt for appropriate vector graphics. If focused iteration misses
 the intent, offer an external image-generation prompt or a participant-supplied image
 with usable provenance/rights. Explain raster/layer limitations; do not call an image
-embedded in SVG an editable vector design. Import supplied output from
-`./design/`, preserving originals and source hashes. Record the source and
+embedded in SVG an editable vector design. Read previously supplied designs from `./design/`. Collect requested new media in `src/assets/incoming/`, preserving originals and source hashes. Record the source and
 approval identity in `docs/living/assets.md`; never ask for duplicate content already supplied.
 
 Serve a local gallery with controls for the planned variants/transitions; link it from

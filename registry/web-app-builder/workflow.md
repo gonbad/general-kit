@@ -2,6 +2,8 @@
 
 Server mode: dedicated
 
+At each living-document handoff show both choices from docs/constitution/general.md. For example, link the agreed idea so the participant can comment and reply “I commented” or «نظر گذاشتم», or run `/prd` to accept it softly and start the next step.
+
 At /architecture, use /server to configure a dedicated target or record local deferral before selecting the database route. The project allocates its own ports, volumes and routes and verifies live delivery at /deploy.
 
 | Command | Mode | Stage | فارسی | Exit or condition |
