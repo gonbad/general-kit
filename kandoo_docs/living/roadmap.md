@@ -1,5 +1,5 @@
-# Method roadmap
+# Roadmap
 
-## Planned capabilities
+## Planned versions and capabilities
 
-## Inspected friction and fixes
+## Deferred ideas and friction notes

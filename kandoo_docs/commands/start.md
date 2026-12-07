@@ -1,84 +1,56 @@
 ---
 name: start
-description: Set up a fresh workspace through one chat question at a time, with optional Git backup and routine intake.
+description: Set up a fresh Kandoo or update languages, environment capabilities, and Git backup, then prepare version 0.1 intake.
 ---
 
 # /start
 
-Read `AGENTS.md`, the Kandoo constitution, living profile and status.
-All paths are relative to the workspace root. Apply the review constitution's **chat
-setup exception** and the bottom progress rules. Ask one unanswered question per turn,
-process and save its answer, then ask the next. Never assign a setup questionnaire file
-or ask the person to submit an assistant-written setup summary.
+From the Kandoo root read `kandoo_docs/constitution/` (`protocol.md`, `workspace.md`, `examples.md`), `kandoo_docs/living/profile.md`, and `kandoo_docs/living/status.md`. All paths are relative to the workspace root. Ask setup questions one at a time in chat — never assign a setup questionnaire file.
 
-## Resume or choose languages
+## 1. Resume or update an already configured Kandoo
 
-1. Inspect lifecycle before changing anything. If configured, preserve the applied version and
-   hand off to its saved next action; apply explicit settings changes conversationally. Resume any open version at its saved step. If setup is incomplete, reuse
-   saved choices and continue its pending question/check. Never restart over real work.
-2. If conversation language has not already been explicitly supplied, the first and
-   only question is bilingual:
+1. Inspect `kandoo_docs/living/status.md` and `profile.md` before changing anything.
+2. If setup is already complete (`Lifecycle: active`), never restart over existing work:
+   - If the user supplied an explicit change (conversation language, document language, remote backup, server/environment update), apply it directly, update `profile.md` and `status.md`, commit with `Moom-Source: assistant`, and hand back to the saved focus and next action.
+   - If invoked with no change, show the current status (version, branch, focus, languages, backup, key capabilities) and ask what they want to change or resume.
+3. If setup is partial, reuse saved choices and continue from the next unanswered question or check.
+
+## 2. Choose languages (one chat question at a time)
+
+4. If `Conversation language` is unset and not already supplied, ask only this bilingual question:
 
    > Which language would you like to use in chat? **English (recommended)** or **Persian**?
    >
    > زبان گفت‌وگو را چه انتخاب می‌کنید؟ **انگلیسی (پیشنهادی)** یا **فارسی**؟
 
-   English is a recommendation, not an answer inferred from a command or silence.
-   Save the answer before continuing. Thereafter use that language for every question,
-   explanation, progress label and next action; paths/command identifiers stay unchanged.
-3. Ask document language next, unless already answered. Recommend English if the
-   person can comfortably use it, and Persian if they cannot. Keep it independent of
-   chat language. New participant-facing documents follow this separate preference.
+   Save the answer immediately in `kandoo_docs/living/profile.md`. From the next reply onward, use the chosen conversation language for every question, explanation, progress summary, and handoff, regardless of the user's input language.
+5. Next, if `Document language` is unset, ask which language to use for ordinary notes and analysis (recommend English if comfortable, Persian otherwise). Keep it independent of conversation language. Product audience copy follows the audience's language, and technical API/CLI procedures stay in English. Save immediately in `profile.md`.
 
-## Detect local facts
+## 3. Auto-detect local capabilities, Git, and backup
 
-4. Detect OS/shell, writable workspace, Git and the current host. Derive the workspace
-   name from the folder or supplied request; ask only if a meaningful ambiguity remains.
-   Never ask which AI host the participant will use. All supported host copies are
-   installed; another session may use a different host and resume the same saved state.
-   Explain opening `kandoo_docs/` in Obsidian. Check Python 3.9+ before building the template and Git before creating a project.
-5. Server intake belongs to the installed Job at its declared infrastructure stage.
-   Do not ask about servers, create a server credentials scaffold, contact a server or provision
-   DNS/TLS/proxy during universal setup. Preserve any access facts already supplied
-   without printing secrets. A local content Job can complete without a server.
+6. Detect and record in `profile.md` without asking unnecessary questions:
+   - OS, shell, CPU architecture, RAM, virtualization support, key installed tools, and disk space.
+   - Network reachability and any active mirrors or proxies when relevant.
+   - Current AI host capabilities (such as web search, image generation, or browser tooling). Never ask which AI host the user prefers; all supported host copies are installed so any host can resume later.
+   - Workspace name derived from the folder name (ask only if genuinely ambiguous).
+   - Do not ask for server credentials up front unless the user already mentioned a server; collect server details only when the work actually needs one.
+7. Inspect Git, default branch (`main` or `master`), effective `user.name`/`user.email`, and all remotes:
+   - If extracted from a ZIP without `.git`, initialize Git cleanly on `main` when Git is available. Preserve existing history and branches. Never push a user Kandoo to `gonbad/moom`.
+   - Reuse effective local or inherited Git identity without asking. Write missing identity fields locally only (never edit global Git config); ask only for values still unknown.
+   - Reuse working authentication (credential manager or CLI login). Never place passwords or tokens in URLs, prompts, or chat. Keep GitHub and server SSH keys distinct if SSH is configured later.
+   - If a verified user-owned push remote already exists, enable milestone backup automatically (respecting any saved deferral/disablement) and verify a real push/ref. If no user-owned remote exists and no decision is saved, ask once whether to connect one now or defer (remind them they can connect later by re-running `/start`).
+   - Check ancestor Git roots; if intentionally nested inside an enclosing repo, offer a local Git exclude.
+8. Ensure the initial version branch **`kandoo/v0.1`** exists and is checked out from the default branch (`main`/`master`) so version `0.1` work stays isolated until `/new-version`. Verify `.gitignore` excludes `secrets/`, caches, `samples/*`, and `existing-kandoo/*`.
 
-## Git and backup
+## 4. Prepare version `0.1` intake and hand off
 
-6. Inspect Git, effective identity and all fetch/push remotes. Prefer the participant's
-   repository created with GitHub **Use this template** and cloned over HTTPS. Existing
-   forks are valid. ZIP extraction needs local Git initialization when available; help
-   connect a participant-owned remote or record remote backup pending. Preserve
-   nonempty history and branches. Never push a participant workspace to `gonbad/moom`.
-7. Reuse effective `user.name`/`user.email` from local or inherited configuration without
-   another question. For missing fields, use trustworthy supplied or authenticated
-   account facts, respecting email privacy; ask only for a value still unknown. Do not
-   derive authorship from the remote owner or template history. Write necessary new
-   identity settings locally; never change global identity or create one per Project.
-8. Reuse working authentication. Public HTTPS cloning needs no repository login; private
-   cloning and pushes need authentication. Prefer an installed credential manager or
-   GitHub CLI's HTTPS/browser login, with required account consent. GitHub account
-   passwords do not authenticate Git; do not put passwords/tokens in URLs, prompts or
-   chat. SSH is not a prerequisite to cloning. For later SSH setup, reuse a suitable
-   GitHub key or create one, provide its public key in a Markdown note inside `kandoo_docs/`,
-   guide adding it to the account, and verify access before changing the remote.
-   Keep GitHub and server keys distinct. Working HTTPS remains usable if SSH is deferred.
-9. Before an authorized backup, verify ignore rules and staged files, excluding
-    credentials, caches and logs. Verify the intended participant destination and a
-    real push/ref; `ls-remote` alone proves no write access. Save actual backup evidence
-    in the profile. Offline, missing Git/identity or an explicit skip can continue with
-    the missing capability honestly pending. Do not force-push unrelated history.
-
-## Persist and hand off
-
-After each answer/check, update `profile.md` and `status.md` under
-`kandoo_docs/living/`, including the pending setup question and next action. Maintain the non-secret current setup summary in `kandoo_docs/living/setup.md`. Preserve earlier answers and their certainty in the numbered analysis records and Git history.
-An explicit chat answer is Confirmed; explicit delegation is Provisional; silence is
-pending. Leave server state unselected unless an explicit request already supplies a choice.
-
-Mark bootstrap start done when required preferences are answered or explicitly
-delegated and intended checks are resolved or deferred. Record verified, pending,
-user-skipped and not-needed checks separately. Clear the pending setup question and
-keep /start current until its handoff. Check ancestor Git roots and host instructions. For intentional nesting offer a local Git exclude for the Kandoo in its enclosing repository. Preserve unrelated rules.
-Read the job input named in status (default 00-job-input.md in the current version). Compare its bytes, normalized from CRLF to LF, to Job guide SHA256. If it is an untouched guide that needs translation, create a newly numbered localized job-input file beside it. Save its actual path as Current job input and its guide hash in status before handoff. Reuse that path on resume. Preserve every participant edit. Announce the active input path, samples/ for example outputs and existing/ for material to adopt. Invite free-form input and name the exact /job invocation.
-
-After bootstrap, hand off the /start analysis in the selected document language with the recorded choices and check results. Preserve the one-at-a-time chat intake. At convergence link the living setup summary. Offer both routes in the chat language: add a comment there, save and say “I commented” or «نظر گذاشتم» to reopen setup, or invoke /job to accept the summary softly and begin job intake.
+9. Inspect `kandoo_docs/versions/0.1/00-idea-input.md`. If untouched and `Document language` is not English, localize that guide in place while keeping it short and deletable. If the user already described their idea in chat during `/start`, preserve it verbatim as `kandoo_docs/versions/0.1/01-user-message.md` (with secret redaction) in a `Moom-Source: user` commit.
+10. Update `kandoo_docs/living/profile.md` and `kandoo_docs/living/status.md` (`Lifecycle: active`, `Open Kandoo version: 0.1`, `Active branch: kandoo/v0.1`, `Current focus: 0.1 intake`, `Next action: provide intake materials and reply done`), commit with `Moom-Source: assistant`, and push `kandoo/v0.1` if backup is enabled.
+11. Hand off in the conversation language with:
+    - A **6-line protocol overview** (open `kandoo_docs/` in Obsidian; work moves through concise numbered analysis rounds; leave inline `COMMENT:` / `نظر:` notes or answer questions, save, and reply `done` / `نوشتم`; unanswered recommendations soft-confirm so you are never blocked; every Moom rule can be overridden; Git records user and assistant edits separately).
+    - The **4 intake drop-spots** (telling the user they may drop files in the folders **or** write external local paths inside `00-idea-input.md` or chat):
+      1. **Existing Kandoo (optional):** `existing-kandoo/` (git-ignored) or its local path — to inherit its reusable `living/method/` and lessons (ignoring its `secrets/`, `living/product/`, and `avoid`-tagged items unless you explicitly tell me otherwise).
+      2. **Existing product (optional):** `existing/` or its local path — code, specs, or assets to adopt or evolve.
+      3. **Samples (optional):** `samples/` (git-ignored) — example inputs or reference outputs.
+      4. **Idea input:** `kandoo_docs/versions/0.1/00-idea-input.md` (or describe directly in chat).
+    - Invite the user to supply whatever fits and reply `done` (`نوشتم`) to open the first analysis round in `0.1`. Show the standard command footer (`/start`, `/new-version`, `/issue`).

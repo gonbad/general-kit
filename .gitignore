@@ -1,4 +1,4 @@
-# Local credentials, at every ownership level
+# Local credentials and secrets, at every level
 **/secrets/
 *.local.md
 .env*
@@ -12,7 +12,7 @@ id_ed25519*
 **/known_hosts*
 **/credentials*
 
-# Host/editor state and caches
+# Host, editor, and build caches
 .DS_Store
 Thumbs.db
 .obsidian/
@@ -27,11 +27,12 @@ __pycache__/
 .venv/
 venv/
 dist/
-build/
+/build/
 *.log
 *.zip
 
+# Ignored drop folders (README files stay tracked)
 /samples/*
 !/samples/README.md
-/projects/
-.scaffold.lock/
+/existing-kandoo/*
+!/existing-kandoo/README.md

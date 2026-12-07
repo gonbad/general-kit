@@ -1,3 +1,3 @@
-# Sample material
+# Sample material (optional)
 
-The assistant can import authorized examples of inputs and desired outputs here during custom method design. Record the participant-facing inventory in the current method dossier.
+Drop example inputs, reference outputs, or style inspirations here (contents are git-ignored so large reference files stay out of Git history). Describe what you like or dislike about each sample in `kandoo_docs/versions/0.1/00-idea-input.md` or in chat.

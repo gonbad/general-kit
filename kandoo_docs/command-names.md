@@ -8,7 +8,7 @@ in another supported host.
 
 ## Native names by host
 
-Identifiers omit the leading slash. The table is also read by the Workshop maintainer
+Identifiers omit the leading slash. The table is also read by the maintainer
 audit; keep each host's identifier list on one table row.
 
 | Host | Reserved identifiers | Primary source |
@@ -21,8 +21,8 @@ audit; keep each host's identifier list on one table row.
 
 ## Core workspace names
 
-Reserve these Kandoo names: `start`, `job`, `topology`, `shared-code`, `floating-commands`, `testing`, `mission`, `workflow`, `apply`, `new-project`, `inspect`, `new-version`, `migrate`, `report-moom`.
+Reserve these core Kandoo names: `start`, `new-version`, `issue`.
 
 ## Authoring
 
-Also reserve project utilities `iterate`, `issue`, `add-idea`, `method-note` and the conditional `server` procedure. Check names case-insensitively against this catalog, existing host files and installed user/plugin commands. Preserve unrelated entries. Use unprefixed lowercase ASCII words separated by hyphens, maximum 64 characters. Each source has YAML name and description. Claude Code and OpenCode take command files. Codex and Antigravity share the skills directory. Reopen the project session after changing its installed commands.
+When authoring any custom commands (for example, inside a specialized Kit), check names case-insensitively against the native host catalog above, core workspace names, existing host files, and installed user/plugin commands. Preserve unrelated entries. Use unprefixed lowercase ASCII words separated by hyphens, maximum 64 characters. Each canonical command source has YAML `name` and `description` frontmatter. Claude Code (`.claude/commands/<name>.md`), OpenCode (`.opencode/commands/<name>.md`), and Codex/Antigravity (`.agents/skills/<name>/SKILL.md`) each receive a complete, byte-identical copy of the command body — never a thin reference file.

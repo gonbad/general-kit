@@ -1,12 +1,12 @@
-# Method status
+# Kandoo status
 
 Lifecycle: fresh
 Open Kandoo version: 0.1
-Current step: /start
-Applied Kandoo version: none
-Current job input: kandoo_docs/versions/0.1/00-job-input.md
-Job guide SHA256: 3c3c76cd9a489f93b601787fe77ce11d578df5d6b3fbbd54ebfa31ac8a2afc89
+Active branch: unset
+Current focus: /start
+Active input: kandoo_docs/versions/0.1/00-idea-input.md
 Pending review: none
+Waiting for user: none
 Next action: /start
 
 ## History
