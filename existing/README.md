@@ -1,5 +1,10 @@
-# Existing product material (optional)
+# Existing materials (optional)
 
-Drop existing code, specifications, documents, or assets that this Kandoo should adopt or evolve — or write their local path in `kandoo_docs/versions/0.1/00-idea-input.md` or in chat, and describe how you want to use them.
+Drop any existing materials you want this Project to draw on here — contents (other than this README) are git-ignored so nested `.git` folders, secrets, or large binaries are never committed accidentally. Alternatively, write external local paths inside `docs/initial/01-intake/00-idea-input.md` or chat.
 
-Unlike `samples/` and `existing-kandoo/`, files placed here can be committed into your Kandoo repository; the assistant checks for secrets and nested `.git` directories before staging anything.
+You can place any combination of:
+- **Prior Kit-based Projects** (to inherit their `method/`, `glossary.md`, `deliverables.md`, and/or `product/` docs — `secrets/` and `avoid`-tagged items are ignored unless you instruct otherwise),
+- **Existing products, codebases, or specs** to adopt or evolve,
+- **Reference samples** (example inputs or target outputs).
+
+Clarify in `docs/initial/01-intake/00-idea-input.md` what each item is and what you want to pull from it. `/start` records those instructions in `docs/living/sources.md` so each later stage uses the right baseline deliberately.

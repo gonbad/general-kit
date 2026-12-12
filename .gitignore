@@ -31,8 +31,6 @@ dist/
 *.log
 *.zip
 
-# Ignored drop folders (README files stay tracked)
-/samples/*
-!/samples/README.md
-/existing-kandoo/*
-!/existing-kandoo/README.md
+# Ignored drop folder for prior projects, existing materials, and samples (README stays tracked)
+/existing/*
+!/existing/README.md
