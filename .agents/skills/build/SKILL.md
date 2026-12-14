@@ -16,16 +16,17 @@ Produce or revise **one external, audience-facing deliverable** inside root `del
    - `docs/living/profile.md`, `docs/living/status.md`, `docs/living/sources.md`, `docs/living/glossary.md`, `docs/living/deliverables.md`, and `docs/living/method/`
    - Relevant converged product specs under `docs/living/product/`
    - **Build references ONLY:** clean sample outputs or existing code/asset paths explicitly mapped to this target deliverable in `docs/living/deliverables.md` and `docs/living/sources.md`.
-2. **STRICT PROHIBITION:** Do **NOT** read file contents inside `docs/initial/` or `docs/versions/` (and never read any external Project's `initial/`, `versions/`, or `secrets/`). Listing directory or file names inside `docs/initial/` or `docs/versions/` solely to assign the next sequential report number in Step 8 is permitted.
+   - **Target deliverable when revising:** when revising an existing deliverable, its own files under `deliverables/` (after confirming any prior inline `COMMENT:` / `نظر:` markers have already been reconciled into `docs/living/`, stripping resolved markers during the rebuild).
+2. **STRICT PROHIBITION:** Do **NOT** read file contents inside `docs/versions/` (and never read any external Project's `versions/` or `secrets/`). Listing directory or file names inside the active version folder solely to assign the next sequential report number in Step 8 is permitted.
 
 ## 2. Select target deliverable and validate brief
 
 3. Identify the target deliverable:
    - If the user passed a name (for example, `/build proposal`), match its entry in `docs/living/deliverables.md`.
-   - If invoked with no argument, select the first deliverable in `docs/living/deliverables.md` whose `Status:` is not `verified` (`planned` or `built`).
+   - If invoked with no argument, select the first deliverable in `docs/living/deliverables.md` whose `Status:` is not `verified` (`planned` or `built`). If every deliverable is already `verified`, report that and ask which deliverable name to revise (`/build <name>`).
 4. Confirm its 6-field contract in `docs/living/deliverables.md` is complete (`Path & Exact Format`, `Audience & Voice`, `Core Value / Thesis`, `Explicit IN / OUT Scope`, `Structure / Key Components`, `Agreed Verification Checks`).
    - If the deliverable has no converged brief yet, **do not guess** — pause and invite the user to run `/deliverables` first.
-   - If the user previously left comments on an earlier build (`I commented` / `نظر گذاشتم`), ensure those comments were first reconciled into `docs/living/deliverables.md` and/or `docs/living/product/` before rebuilding clean-room.
+   - If the user previously left comments on an earlier build (`I commented` / `نظر گذاشتم`), ensure those comments were first reconciled into `docs/living/deliverables.md` and/or `docs/living/product/` (with the deliverable's `Status:` reset to `planned`) before rebuilding clean-room.
    - If any undefaultable fact is missing (brand name, pricing figures, credentials), proceed using clearly marked placeholders and list them under **Waiting for you** in the build report.
 
 ## 3. Build cleanly into `deliverables/`
@@ -53,11 +54,11 @@ Produce or revise **one external, audience-facing deliverable** inside root `del
 
 ## 5. Record report and hand off
 
-8. Determine the active report folder (listing folder/file names only to compute `NN`):
-   - During `initial`: create or reuse the next sequentially numbered stage subfolder **`docs/initial/<NN>-build-<slug>/`** and write the next numbered `NN-build-report.md` summarizing output paths, semantic audit findings, agreed check evidence, and any **Waiting for you** placeholders.
-   - During post-initial versions (`v1.1`+): write the next numbered `NN-build-report-<slug>.md` in the active `docs/versions/vX.Y/` folder.
-9. Update the deliverable's status in `docs/living/deliverables.md` (`Status: verified` when Step 4 passed with zero unresolved blockers; `Status: built` if placeholders or pending manual checks remain) and update `docs/living/status.md` (`Pending review: none`, dated history entry; during `initial`, mark `<slug> ✅` on the Progress Rail when `verified` or `<slug> 🔵` when `built`, and `✅ /build` once every deliverable is `verified`). Commit with `Source: assistant` and push if backup is enabled.
+8. Determine the active report folder from `Active phase` (`vX.Y`) in `docs/living/status.md` (listing directory/file names only to compute `NN`):
+   - **Major version (`vX.0`):** create or reuse the next sequentially numbered stage subfolder **`docs/versions/vX/vX.0/<NN>-build-<slug>/`** and write the next numbered `NN-build-report.md` summarizing output paths, semantic audit findings, agreed check evidence, and any **Waiting for you** placeholders.
+   - **Minor version (`vX.Y`, `Y > 0`):** write the next numbered `NN-build-report-<slug>.md` in the active flat folder **`docs/versions/vX/vX.Y/`**.
+9. Update the deliverable's status in `docs/living/deliverables.md` (`Status: verified` when Step 4 passed with zero unresolved blockers; `Status: built` if placeholders or pending manual checks remain) and update `docs/living/status.md` (`Current focus:`, `Pending review: none`, `Waiting for user:` listing any placeholders or `none`, `Next action:`, dated history entry; during Major versions `vX.0`, mark any bypassed earlier `⬜` stages as `⏭️` in `v2.0+`, mark `<slug> ✅` when `verified` or `<slug> 🔵` when `built`, set parent `🔵 /build` while other targeted deliverables remain, and `✅ /build` once every deliverable targeted by the active major version is `verified`). Commit with `Source: assistant` and push if backup is enabled.
 10. Hand off in the conversation language offering both routes:
     - **Comment:** Link the built deliverable under `deliverables/` (and the build report) inviting feedback (`I commented` / `نظر گذاشتم`). Any comment reopens analysis to update `docs/living/` before re-running clean-room `/build`.
-    - **Continue:** Name the next unfinished `/build <next>` (recommended in a fresh session) or `/new-version` once all initial deliverables are accepted.
+    - **Continue:** Name the next unfinished `/build <next>` (recommended in a fresh session) or `/new-version` once the active version's deliverables are accepted.
     - Show the updated Progress Rail and standard command footer.

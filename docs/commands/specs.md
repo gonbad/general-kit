@@ -12,32 +12,33 @@ From the Project root read `docs/constitution/` (`protocol.md`, `workspace.md`, 
 ## 1. Select the target spec
 
 1. Determine which single spec in `docs/living/product/` this run targets:
-   - If the user passed a spec name (for example, `/specs architecture`), normalize to its slug (`architecture.md`).
-   - If invoked with no argument, pick the **next unfinished planned spec** listed in `docs/living/method/playbook.md` (and tracked on the Progress Rail in `docs/living/status.md`).
-   - If no spec list exists yet in `playbook.md`, pause and invite `/method` (or confirm the single spec name to write).
+   - If the user passed a spec name (for example, `/specs architecture` or `/specs units/ch01`), normalize to its path (`architecture.md` or `units/ch01.md`).
+   - If invoked with no argument:
+     - During a **Major version (`vX.0`)**, pick the **next unfinished spec scheduled for the active major version** in `docs/living/method/playbook.md` (and tracked on the Progress Rail in `docs/living/status.md`). If `v2.0+` explicitly schedules zero new or revised specs in `playbook.md`, mark any bypassed earlier `⬜` stages and `/specs` as `⏭️` without creating an empty folder, commit with `Source: assistant`, and hand off to fresh-session `/build`. If all scheduled specs are already `✅`, report completion and invite fresh-session `/build <first-deliverable>`. If no spec list exists yet for `v1.0` in `playbook.md`, pause and invite `/method` (or confirm the single spec name to write).
+     - During a **Minor version (`vX.Y`, `Y > 0`)**, ask which existing spec in `docs/living/product/` to revise (or which new spec to add).
 2. Inspect `docs/living/sources.md`: if any existing product docs or codebase paths are mapped to `/specs`, read them carefully (excluding `secrets/` and `avoid`-tagged items) before drafting analysis.
 3. **Example focus:** Keep each spec strictly focused on its own concern — `prd.md` covers users, flows, and scope; `data-model.md` covers plain-noun entities and relationships; `architecture.md` covers components, boundaries, and stack tailored to `docs/living/profile.md` (citing real machine/network facts). Never dump external marketing prose or unrelated specs into one file.
 
 ## 2. Run focused review rounds
 
-4. Determine the active record folder:
-   - During `initial`: create or reuse the next sequentially numbered stage subfolder **`docs/initial/<NN>-specs-<slug>/`** (for example, `05-specs-prd/`, `06-specs-architecture/`).
-   - During post-initial versions (`v1.1`+): use the active **`docs/versions/vX.Y/`** folder.
-5. Open the next numbered analysis file (`NN-analysis-<slug>.md`) using exact terminology from `docs/living/glossary.md`:
+4. Determine the active record folder from `Active phase` (`vX.Y`) in `docs/living/status.md` (flattening `/` to `-` in nested spec paths such as `units/ch01.md` → `units-ch01`):
+   - **Major version (`vX.0`):** create or reuse the next sequentially numbered stage subfolder **`docs/versions/vX/vX.0/<NN>-specs-<slug>/`** (for example, `05-specs-prd/`, `06-specs-architecture/`).
+   - **Minor version (`vX.Y`, `Y > 0`):** use the active flat folder **`docs/versions/vX/vX.Y/`**.
+5. Open the next numbered analysis file (`NN-analysis-<slug>.md`) using exact terminology from `docs/living/glossary.md` (when revising an existing spec in `v2.0+` or a Minor version, preserve unchanged sections and focus analysis on the deltas):
    - **What I need from you** (2–4 lines)
    - **Analysis** (proposed design/structure, trade-offs, capability fit citing `profile.md`, and any **`⚠️ Concerns`**)
    - **Assumptions** and **Questions** (only non-obvious decisions, each with a recommendation and blank **Answer:** field).
-6. Update `docs/living/status.md` (`Pending review:`, `Current focus:`, marking `<slug> 🔵` on the Progress Rail during `initial`, and `Next action:`), commit with `Source: assistant`, push if backup is enabled, link the analysis file, invite inline comments and `done` (`نوشتم`), and show the Progress Rail.
-7. On submission, follow `docs/constitution/protocol.md` §5 strictly: checkpoint with `Source: user`, and if **any** new comment, disputed assumption, or unresolved question exists, open `(NN+1)-analysis-<slug>.md` rather than writing `docs/living/product/<slug>.md` prematurely.
+6. Update `docs/living/status.md` (`Pending review:`, `Current focus:`, during Major versions `vX.0` marking any bypassed earlier `⬜` stages as `⏭️` in `v2.0+` and marking `🔵 /specs` with `<slug> 🔵` on the Progress Rail, and `Next action:`), commit with `Source: assistant`, push if backup is enabled, link the analysis file, invite inline comments and `done` (`نوشتم`), and show the Progress Rail.
+7. On submission, follow `docs/constitution/protocol.md` §5 strictly: checkpoint with `Source: user`, and if **any** new comment, disputed assumption, or unresolved question exists, open the next sequentially numbered `NN-analysis-<slug>.md` rather than writing `docs/living/product/<slug>.md` prematurely.
 
 ## 3. Converge and stop cleanly (Strict No-Jumping Rule)
 
 8. Once converged with zero remaining comments, disputed assumptions, or open questions:
    - Write or update **`docs/living/product/<slug>.md`** cleanly (using exact terms from `docs/living/glossary.md`, zero raw review history).
    - Update `docs/living/product/README.md` index if needed. Update `docs/living/glossary.md`, `docs/living/deliverables.md`, or `docs/living/roadmap.md` only if converged decisions explicitly added terms, adjusted deliverable scope, or deferred future work.
-   - Update `docs/living/status.md` (`Pending review: none`, dated history entry; during `initial`, mark `<slug> ✅` on the Progress Rail — and `✅ /specs` once all planned specs are done — and set `Next action:` to the next unfinished `/specs <next>` or `/build <first-deliverable>`; during `v1.1`+, set `Next action:` to the active version's next step).
+   - Update `docs/living/status.md` (`Pending review: none`, dated history entry; during Major versions `vX.0`, mark `<slug> ✅` on the Progress Rail — and `✅ /specs` once all specs scheduled for this major version are done — and set `Next action:` to the next unfinished `/specs <next>` or `/build <first-deliverable>`; during Minor versions `vX.Y`, set `Next action:` to the active iteration's next step).
    - Commit with `Source: assistant` and push if backup is enabled.
 9. **Stop cleanly — NEVER jump into building a deliverable under `deliverables/` during `/specs`!** Hand off with:
    - **Comment:** Link `docs/living/product/<slug>.md` inviting inline comments (`I commented` / `نظر گذاشتم`),
-   - **Continue:** During `initial`, run **`/specs <next-spec>`** (fresh or same session), OR — once all planned specs are complete — **start a fresh session and run `/build <first-deliverable>`** for clean-room deliverable production; during `v1.1`+, continue the active iteration or run `/build`,
+   - **Continue:** During Major versions `vX.0`, run **`/specs <next-spec>`** (fresh or same session), OR — once all scheduled specs for this major version are complete — **start a fresh session and run `/build <first-deliverable>`** for clean-room deliverable production; during Minor versions `vX.Y`, continue the active iteration or run `/build`,
    - Updated Progress Rail and standard command footer.

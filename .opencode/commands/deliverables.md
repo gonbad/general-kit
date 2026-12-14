@@ -11,8 +11,9 @@ From the Project root read `docs/constitution/` (`protocol.md`, `workspace.md`),
 
 ## 1. Draft each deliverable's 6-field contract
 
-1. Check `docs/living/sources.md` for any prior `deliverables.md` baseline or `sample` reference outputs mapped to `/deliverables`.
-2. For every external deliverable this Project will produce (for example: an executive proposal, an interactive demo, a web application, a translated book, or a Specialized Kit), propose a crisp **6-field brief**:
+1. Check `docs/living/sources.md` for any prior `deliverables.md` baseline or `sample` reference outputs mapped to `/deliverables`, and check existing entries in `docs/living/deliverables.md`.
+   - **Cumulative in `v2.0+` and Minor versions `vX.Y` (`Y > 0`):** Preserve previously `verified` deliverables intact in `docs/living/deliverables.md`. Focus on defining the new external deliverable(s) introduced by the active version (or revising an existing deliverable's contract if explicitly requested).
+2. For each new or updated external deliverable this Project will produce (for example: an executive proposal, an interactive demo, a web application, a translated book, or a Specialized Kit), propose a crisp **6-field brief**:
    - **Path & Exact Format:** target path under `deliverables/` and exact output format (for example: Markdown, standalone HTML, web application, or an explicitly requested export format).
    - **Audience & Voice:** who reads or uses it, language/direction (LTR/RTL), expected tone, and technical depth or jargon limits.
    - **Core Value / Thesis:** the 1–3 messages or outcomes that must land clearly.
@@ -25,20 +26,20 @@ From the Project root read `docs/constitution/` (`protocol.md`, `workspace.md`),
 
 ## 2. Run focused review rounds
 
-4. Determine the active record folder:
-   - During `initial`: create or reuse the next sequentially numbered stage folder **`docs/initial/<NN>-deliverables/`** (typically `04-deliverables/`).
-   - During post-initial versions (`v1.1`+): use the active **`docs/versions/vX.Y/`** folder.
-5. Open the next numbered analysis file (`NN-analysis-deliverables.md`) presenting each proposed deliverable brief, any **`⚠️ Concerns`** (for example, conflicting audiences packed into one document or unclear format expectations), **Assumptions**, and **Questions** (each with a recommendation and blank **Answer:** field).
-6. Update `docs/living/status.md` (`Pending review:`, `Current focus:`, `🔵 /deliverables` on the Progress Rail during `initial`, and `Next action:`), commit with `Source: assistant`, push if backup is enabled, link the analysis file, invite inline comments and `done` (`نوشتم`), and show the Progress Rail.
-7. On submission, checkpoint with `Source: user`. If **any** new comment, disputed assumption, or unresolved question exists, open `(NN+1)-analysis-deliverables.md` rather than writing `docs/living/deliverables.md` early.
+4. Determine the active record folder from `Active phase` (`vX.Y`) in `docs/living/status.md`:
+   - **Major version (`vX.0`):** create or reuse the next sequentially numbered stage subfolder **`docs/versions/vX/vX.0/<NN>-deliverables/`** (typically `04-deliverables/`, or the next sequential `<NN>` if earlier stages were skipped in `v2.0+`).
+   - **Minor version (`vX.Y`, `Y > 0`):** use the active flat folder **`docs/versions/vX/vX.Y/`**.
+5. Open the next numbered analysis file (`NN-analysis-deliverables.md`) presenting each proposed or updated deliverable brief, any **`⚠️ Concerns`** (for example, conflicting audiences packed into one document or unclear format expectations), **Assumptions**, and **Questions** (each with a recommendation and blank **Answer:** field).
+6. Update `docs/living/status.md` (`Pending review:`, `Current focus:`, marking any bypassed earlier `⬜` stages as `⏭️` in `v2.0+` and `🔵 /deliverables` on the Progress Rail during Major versions `vX.0`, and `Next action:`), commit with `Source: assistant`, push if backup is enabled, link the analysis file, invite inline comments and `done` (`نوشتم`), and show the Progress Rail.
+7. On submission, checkpoint with `Source: user`. If **any** new comment, disputed assumption, or unresolved question exists, open the next sequentially numbered `NN-analysis-deliverables.md` rather than writing `docs/living/deliverables.md` early.
 
 ## 3. Converge and hand off
 
 8. Once converged with zero remaining comments, disputed assumptions, or open questions:
-   - Write the converged contracts cleanly into **`docs/living/deliverables.md`** (marking each new deliverable `Status: planned`) and update `docs/living/roadmap.md` if future-phase items were deferred.
-   - Update `docs/living/status.md` (`Pending review: none`, dated history entry; during `initial`, mark `✅ /deliverables`, populate each deliverable inside `/build (<slug> ⬜, ...)` on the Progress Rail, and set `Next action: /specs <first-planned-spec>`; during `v1.1`+, set `Next action:` to the active version's next step).
+   - Write or append the converged contracts cleanly into **`docs/living/deliverables.md`** (preserving earlier `verified` entries, marking each new or revised deliverable `Status: planned`) and update `docs/living/roadmap.md` if future-phase items were deferred or promoted.
+   - Update `docs/living/status.md` (`Pending review: none`, dated history entry; during Major versions `vX.0`, mark `✅ /deliverables`, mark `⏭️ /specs` if no specs are scheduled for this major version, populate each deliverable targeted by the active major version inside `/build (<slug> ⬜, ...)` on the Progress Rail, and set `Next action:` to `/specs <first-planned-spec>` — or `/build <first-deliverable>` if no specs are scheduled; during Minor versions `vX.Y`, set `Next action:` to the active iteration's next step).
    - Commit with `Source: assistant` and push if backup is enabled.
 9. Stop cleanly — never jump ahead into `/specs` or `/build`. Hand off with:
    - **Comment:** Link `docs/living/deliverables.md` inviting inline comments (`I commented` / `نظر گذاشتم`),
-   - **Continue:** During `initial`, run **`/specs`** (or **`/specs <first-spec>`**), noting a fresh session is welcome; during `v1.1`+, continue the active iteration or run `/build`,
+   - **Continue:** During Major versions `vX.0`, run **`/specs`** (or **`/specs <first-spec>`**), noting a fresh session is welcome (or start a fresh session and run **`/build <first-deliverable>`** if all required specs are already converged); during Minor versions `vX.Y`, continue the active iteration or run `/build`,
    - Updated Progress Rail and standard command footer.
